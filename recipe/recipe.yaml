@@ -9,7 +9,7 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org.org/packages/source/g/geomet/geomet-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/g/geomet/geomet-${{ version }}.tar.gz
   sha256: 51e92231a0ef6aaa63ac20c443377ba78a303fd2ecd179dc3567de79f3c11605
 
 build:
