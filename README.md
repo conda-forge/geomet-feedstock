@@ -20,7 +20,6 @@ It is also a shortened version of the word "geometry".
 GeoMet is intended to cover all common use cases for dealing with 2D,
 3D, and 4D geometries (including 'Z', 'M', and 'ZM').
 
-
 Current build status
 ====================
 

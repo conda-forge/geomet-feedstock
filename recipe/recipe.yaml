@@ -1,41 +1,50 @@
-{% set name = "geomet" %}
-{% set version = "1.1.0" %}
+schema_version: 1
+
+context:
+  name: geomet
+  version: "1.1.0"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: ${{ name|lower }}
+  version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org.org/packages/source/g/geomet/geomet-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org.org/packages/source/g/geomet/geomet-${{ version }}.tar.gz
   sha256: 51e92231a0ef6aaa63ac20c443377ba78a303fd2ecd179dc3567de79f3c11605
 
 build:
+  number: 2
   noarch: python
-  number: 1
-  script: {{ PYTHON }} -m pip install . -vv
-  entry_points:
-    - geomet = geomet.tool:cli
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - geomet = geomet.tool:cli
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - pip
     - setuptools
   run:
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
     - six
     - click
 
-test:
-  requires:
-    - python {{ python_min }}
-  imports:
-    - geomet
-  commands:
-    - geomet -h
+tests:
+  - python:
+      imports:
+        - geomet
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - geomet -h
 
 about:
-  home: https://github.com/geomet/geomet
   license: Apache-2.0
   license_file: LICENSE
   summary: GeoMet - Convert GeoJSON to WKT/WKB, and vice versa
@@ -48,7 +57,8 @@ about:
     It is also a shortened version of the word "geometry".
     GeoMet is intended to cover all common use cases for dealing with 2D,
     3D, and 4D geometries (including 'Z', 'M', and 'ZM').
-  dev_url: https://github.com/geomet/geomet
+  homepage: https://github.com/geomet/geomet
+  repository: https://github.com/geomet/geomet
 
 extra:
   recipe-maintainers:
